@@ -43,6 +43,15 @@ public class TareaService {
         return mapearAResponse(guardada);
     }
 
+    public TareaResponse actualizarTarea(String id, TareaRequest request) {
+        Tarea tarea = buscarTareaExistente(id);
+        tarea.setTitulo(request.getTitulo().trim());
+        tarea.setDescripcion(request.getDescripcion() != null ? request.getDescripcion().trim() : "");
+
+        Tarea actualizada = tareaRepository.guardar(tarea);
+        return mapearAResponse(actualizada);
+    }
+
     public TareaResponse actualizarEstadoCompletada(String id, TareaEstadoRequest request) {
         Tarea tarea = buscarTareaExistente(id);
         tarea.setCompletada(Boolean.TRUE.equals(request.getCompletada()));
